@@ -1,13 +1,15 @@
 {
   "owner": "Ludvig",
   "tagline": "Current holdings and recent transactions, updated by hand. Not investment advice.",
-  "updated": "2026-08-15",
+  "updated": "2026-09-14",
   "currency": "SEK",
-  "ytd_return_pct": 129.51,
-  "total_return_pct": 162.4,
-  "cash_pct": 77.00,
+  "ytd_return_pct": 143.8,
+  "total_return_pct": 191.1,
+  "cash_pct": 49.66,
   "positions": [
-    { "ticker": "EXS",  "name": "Exsitec Holding",        "return_pct": 2.53, "weight_pct": 16.03 },
-    { "ticker": "CCXI", "name": "Churchill Capital XI A",  "return_pct": 2.24, "weight_pct": 6.98 }
+    { "ticker": "KLAR", "name": "Klarna Group PLC",        "return_pct": 1.48,  "weight_pct": 18.97 },
+    { "ticker": "QSYS", "name": "Qualisys Holding",        "return_pct": -2.69, "weight_pct": 13.67 },
+    { "ticker": "TTMI", "name": "TTM Technologies",        "return_pct": 4.77,  "weight_pct": 11.28 },
+    { "ticker": "CCXI", "name": "Churchill Capital XI A",  "return_pct": -9.40, "weight_pct": 6.38 }
   ]
 }
