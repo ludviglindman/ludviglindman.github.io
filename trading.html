@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Trading log — Ludvig Lindman</title>
+<meta name="description" content="Ludvig Lindman — dual-degree student at Linköping University (mechanical engineering + business) and equity analyst at Börsgruppen Asset Management. Selected research, engineering work, and portfolio." />
+<link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://ludviglindman.github.io/" />
+<meta property="og:title" content="Ludvig Lindman" />
+<meta property="og:description" content="Equity research, engineering, and portfolio. Mechanical engineering + business at Linköping University; equity analyst at Börsgruppen Asset Management." />
+<meta property="og:image" content="https://ludviglindman.github.io/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Ludvig Lindman" />
+<meta name="twitter:description" content="Equity research, engineering, and portfolio." />
+<meta name="twitter:image" content="https://ludviglindman.github.io/og.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAFAF7; --ink:#16181C; --ink-soft:#5B5F66;
+    --hairline:#DAD7CE; --hairline-strong:#C3BFB4;
+    --gain:#1B6B4C; --loss:#A0392A;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:920px;margin:0 auto;padding:0 28px 110px;}
+  a{color:var(--ink);}
+  section[id]{scroll-margin-top:64px;}
+
+  /* Sticky top bar */
+  .topbar{position:sticky;top:0;z-index:20;background:rgba(250,250,247,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--hairline);}
+  .topbar-in{max-width:920px;margin:0 auto;padding:13px 28px;display:flex;align-items:center;justify-content:space-between;}
+  .tb-name{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;letter-spacing:.02em;text-decoration:none;color:var(--ink);}
+  .tb-nav{display:flex;gap:22px;}
+  .tb-nav a{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);text-decoration:none;transition:color .15s;}
+  .tb-nav a:hover{color:var(--ink);}
+  .tb-nav a.active{color:var(--ink);}
+  .tb-nav a.active::after{content:"";display:block;height:1px;background:var(--ink);margin-top:3px;}
+
+  /* Header / bio */
+  header.hero{display:grid;grid-template-columns:1fr 220px;gap:46px;align-items:start;padding:64px 0 40px;border-bottom:2px solid var(--ink);}
+  .hero-photo img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border:1px solid var(--hairline-strong);border-radius:3px;}
+  .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 16px;}
+  h1.name{font-family:"IBM Plex Serif",serif;font-weight:600;font-size:clamp(38px,7vw,62px);line-height:1.02;margin:0;letter-spacing:-.015em;}
+  .bio{margin:22px 0 0;max-width:60ch;font-size:16.5px;color:#33363B;}
+  .links{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:26px;}
+  .links a{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink);text-decoration:none;border:1px solid var(--hairline-strong);border-radius:2px;padding:7px 13px;transition:background .15s,border-color .15s;}
+  .links a:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+
+  /* Section heads with numbers */
+  .section{margin-top:64px;}
+  .section-head{display:flex;align-items:baseline;gap:14px;padding-bottom:12px;border-bottom:1px solid var(--hairline-strong);}
+  .section-head .num{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-soft);letter-spacing:.05em;}
+  .section-head h2{font-family:"IBM Plex Serif",serif;font-weight:500;font-size:22px;margin:0;letter-spacing:-.01em;}
+  .section-head .count{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);}
+  .section-note{margin:16px 0 0;font-size:13.5px;color:var(--ink-soft);max-width:64ch;}
+
+  /* Selected work */
+  .work-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--hairline-strong);border:1px solid var(--hairline-strong);margin-top:22px;}
+  .work-card{background:var(--paper);padding:0;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);transition:background .15s;}
+  .work-card:hover{background:#F2F0EA;}
+  .wc-cover{aspect-ratio:16/9;overflow:hidden;background:#ECEAE3;border-bottom:1px solid var(--hairline);}
+  .wc-cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease;}
+  .work-card:hover .wc-cover img{transform:scale(1.025);}
+  .wc-body{padding:20px 22px;display:flex;flex-direction:column;gap:11px;flex:1;}
+  .wc-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;}
+  .wc-name{font-family:"IBM Plex Serif",serif;font-weight:600;font-size:20px;letter-spacing:-.01em;}
+  .wc-ticker{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-soft);}
+  .wc-ctx{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);}
+  .wc-call{font-family:"IBM Plex Mono",monospace;font-size:13px;}
+  .wc-call b{font-weight:600;} .wc-call .up{color:var(--gain);font-weight:600;}
+  .wc-thesis{font-size:13.5px;color:#33363B;line-height:1.5;}
+  .wc-link{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-soft);margin-top:auto;padding-top:6px;}
+  .work-card:hover .wc-link{color:var(--ink);}
+
+  /* Feature card (thesis) */
+  .feature{display:block;margin-top:22px;border:1px solid var(--hairline-strong);border-left:3px solid var(--ink);background:var(--paper);padding:28px 28px;text-decoration:none;color:var(--ink);transition:background .15s;}
+  .feature:hover{background:#F2F0EA;}
+  .feature .ftag{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);}
+  .feature h3{font-family:"IBM Plex Serif",serif;font-weight:600;font-size:22px;line-height:1.18;letter-spacing:-.01em;margin:10px 0 0;max-width:32ch;}
+  .feature .fauthors{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-soft);margin-top:10px;}
+  .feature .fsum{margin:14px 0 0;font-size:14.5px;color:#33363B;max-width:70ch;}
+  .feature .fmeta{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:16px;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-soft);}
+  .feature .fmeta b{color:var(--ink);font-weight:500;}
+  .feature .flink{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink-soft);margin-top:18px;}
+  .feature:hover .flink{color:var(--ink);}
+
+  /* Portfolio */
+  .filter-bar{display:flex;margin-top:22px;border:1px solid var(--hairline-strong);width:fit-content;}
+  .filter-btn{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:9px 18px;border:none;background:transparent;color:var(--ink-soft);cursor:pointer;border-right:1px solid var(--hairline-strong);transition:background .15s,color .15s;}
+  .filter-btn:last-child{border-right:none;}
+  .filter-btn:hover{background:var(--hairline);color:var(--ink);}
+  .filter-btn.active{background:var(--ink);color:var(--paper);}
+
+  .stats-band{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--hairline-strong);border:1px solid var(--hairline-strong);margin-top:16px;}
+  .stat{background:var(--paper);padding:18px;}
+  .stat .sl{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px;}
+  .stat .sv{font-family:"IBM Plex Serif",serif;font-size:clamp(20px,3.2vw,27px);font-weight:600;line-height:1;}
+  .stat .sv.up{color:var(--gain);} .stat .sv.down{color:var(--loss);}
+  .stat .sh{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink-soft);margin-top:5px;}
+
+  .pos.cash-row{border-top:1px solid var(--hairline-strong);}
+  .pos.cash-row .tk{color:var(--ink-soft);}
+  .pos.cash-row .cash-ret{font-family:"IBM Plex Mono",monospace;font-size:15px;text-align:right;color:var(--ink-soft);}
+  .sub-head{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin:36px 0 4px;}
+  .pos{display:grid;grid-template-columns:80px 1fr 150px 90px;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--hairline);opacity:0;transform:translateY(5px);animation:rise .4s ease forwards;}
+  .pos .tk{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:14px;}
+  .pos .nm{color:var(--ink-soft);font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .weight{display:flex;flex-direction:column;gap:5px;}
+  .weight .wlabel{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink-soft);}
+  .bar{height:3px;background:var(--hairline);border-radius:2px;overflow:hidden;}
+  .bar i{display:block;height:100%;background:var(--ink);}
+  .ret{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:15px;text-align:right;font-variant-numeric:tabular-nums;}
+
+  .closed-row{display:grid;grid-template-columns:80px 1fr 140px 90px;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--hairline);}
+  .closed-row .tk{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:14px;}
+  .closed-row .nm{color:var(--ink-soft);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .closed-row .period{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink-soft);}
+  .closed-row .rpct{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:15px;text-align:right;font-variant-numeric:tabular-nums;}
+  .up{color:var(--gain);} .down{color:var(--loss);}
+
+  .show-all{margin-top:16px;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.05em;background:transparent;border:1px solid var(--hairline-strong);border-radius:2px;padding:9px 16px;color:var(--ink);cursor:pointer;transition:background .15s;}
+  .show-all:hover{background:var(--hairline);}
+
+  footer.site{margin-top:64px;padding-top:20px;border-top:1px solid var(--hairline);font-size:12px;color:var(--ink-soft);line-height:1.7;}
+  footer.site .colophon{display:block;margin-top:12px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.02em;}
+  footer.site .colophon a{color:var(--ink-soft);}
+  footer.site .colophon a:hover{color:var(--ink);}
+  .empty{padding:24px 0;color:var(--ink-soft);font-size:14px;}
+  @keyframes rise{to{opacity:1;transform:none;}}
+  @media(prefers-reduced-motion:reduce){.pos,.closed-row{animation:none;opacity:1;transform:none;}}
+
+  @media(max-width:640px){
+    .wrap{padding:0 20px 90px;} .topbar-in{padding:12px 20px;}
+    .tb-nav{gap:16px;} .tb-nav a:first-child{display:none;}
+    header.hero{grid-template-columns:1fr;gap:0;}
+    .hero-photo{order:-1;width:108px;margin-bottom:22px;}
+    .work-grid{grid-template-columns:1fr;}
+    .stats-band{grid-template-columns:repeat(2,1fr);}
+    .filter-bar{width:100%;} .filter-btn{flex:1;}
+    .pos{grid-template-columns:1fr auto;grid-template-areas:"tk ret" "nm ret" "wt wt";row-gap:6px;}
+    .pos .tk{grid-area:tk;}.pos .nm{grid-area:nm;}.pos .weight{grid-area:wt;}.pos .ret,.pos .cash-ret{grid-area:ret;align-self:center;}
+    .closed-row{grid-template-columns:1fr auto;grid-template-areas:"tk rpct" "nm rpct" "period period";row-gap:5px;}
+    .closed-row .tk{grid-area:tk;}.closed-row .nm{grid-area:nm;}.closed-row .period{grid-area:period;}
+    .closed-row .rpct{grid-area:rpct;align-self:center;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <a class="tb-name" href="./">Ludvig Lindman</a>
+    <nav class="tb-nav"><a href="./">← Back to home</a></nav>
+  </div>
+</div>
+
+<div class="wrap" id="top">
+
+  <header class="hero" style="display:block;border-bottom:2px solid var(--ink)">
+    <p class="eyebrow">Short-horizon · discretionary</p>
+    <h1 class="name" style="font-size:clamp(30px,6vw,46px)">Trading log</h1>
+    <p class="bio" style="max-width:70ch">
+      A short-horizon book, kept deliberately separate from my fundamental research. The equity notes on the
+      home page are fundamental theses with a 12–24 month horizon. This is the other end of the spectrum:
+      discretionary, short-term trades driven by momentum and market sentiment — but concentrated in companies
+      I have a fundamental view on, mostly AI infrastructure. Same conviction about the businesses, a very
+      different time frame. Currently mostly cash. Returns only, self-reported; not investment advice.
+    </p>
+  </header>
+
+  <!-- PORTFOLIO -->
+  <section class="section" id="portfolio">
+    <div class="section-head">
+      <span class="num">—</span>
+      <h2>Current book</h2>
+      <span class="count">Returns only · not advice</span>
+    </div>
+
+    <div class="filter-bar" id="filter-bar">
+      <button class="filter-btn active" data-period="all">Since start</button>
+      <button class="filter-btn" data-period="ytd">YTD</button>
+    </div>
+
+    <div class="stats-band">
+      <div class="stat"><div class="sl" id="st-port-label">Portfolio · since start</div><div class="sv" id="st-port">—</div><div class="sh">total, incl. open</div></div>
+      <div class="stat"><div class="sl">Closed trades</div><div class="sv" id="st-closed">—</div><div class="sh" id="st-closed-sub"></div></div>
+      <div class="stat"><div class="sl">Payoff ratio</div><div class="sv" id="st-pay">—</div><div class="sh" id="st-pay-sub">avg win / avg loss</div></div>
+      <div class="stat"><div class="sl">Win rate</div><div class="sv" id="st-win">—</div><div class="sh" id="st-win-sub"></div></div>
+    </div>
+
+    <p style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-soft);margin:18px 0 0;line-height:1.75">
+      First trade 9 Oct 2024 · same period (approx.): NASDAQ ≈ +44% · OMXS30 ≈ +27% · leverage ≤10% of book · self-reported, returns only
+    </p>
+
+    <div class="sub-head">Current positions — % of book · unrealised return</div>
+    <div id="positions"></div>
+
+    <div class="sub-head">Closed trades — realised return</div>
+    <div id="closed-list"></div>
+    <button class="show-all" id="show-all" style="display:none"></button>
+  </section>
+
+  <footer class="site">
+    Self-reported and shown as returns only; portfolio returns are broker-reported, closed-trade returns use
+    FIFO matching. This log is a short-horizon systematic process, distinct from my fundamental research.
+    Nothing here is a recommendation or investment advice.
+    <span class="colophon">Built with Claude Code · live holdings via the Montrose MCP · <a href="https://github.com/ludviglindman/ludviglindman.github.io" target="_blank" rel="noopener">source on GitHub</a>.</span>
+  </footer>
+
+</div>
+<script>
+const CAP=8;
+const SAMPLE_POS={updated:"2026-08-08",currency:"SEK",ytd_return_pct:113.11,total_return_pct:154.5,cash_pct:62,positions:[
+  {ticker:"EXS",name:"Exsitec Holding",return_pct:3.00,weight_pct:19.5},
+  {ticker:"SPCX",name:"SpaceX",return_pct:3.06,weight_pct:18.5}]};
+const SAMPLE_TX={transactions:[]};
+
+const fmtPct=n=>(n>=0?"+":"")+n.toFixed(2)+"%";
+function cutoffDate(p){const n=new Date();if(p==="all")return null;if(p==="ytd")return new Date(n.getFullYear(),0,1).toISOString().slice(0,10);return null;}
+async function load(f,fb){try{const r=await fetch(f,{cache:"no-store"});if(!r.ok)throw 0;return await r.json();}catch{return fb;}}
+
+function computeClosed(tx){
+  const q={},c=[];const s=[...tx].sort((a,b)=>a.date.localeCompare(b.date)||((((a.side||"").toLowerCase()==="buy")?0:1)-(((b.side||"").toLowerCase()==="buy")?0:1)));
+  for(const t of s){const k=t.ticker;if(!q[k])q[k]=[];
+    if((t.side||"").toLowerCase()==="buy"){q[k].push({date:t.date,shares:t.shares,price:t.price,name:t.name});}
+    else{let r=t.shares;while(r>0&&q[k].length){const l=q[k][0];const m=Math.min(l.shares,r);
+      c.push({ticker:k,name:l.name||t.name,buyDate:l.date,sellDate:t.date,shares:m,buyPrice:l.price,sellPrice:t.price,pnlPct:((t.price-l.price)/l.price)*100});
+      l.shares-=m;r-=m;if(l.shares<=0)q[k].shift();}}}
+  return c;
+}
+function renderStats(f){
+  const n=f.length;
+  document.getElementById("st-closed").textContent=n||"0";
+  document.getElementById("st-closed-sub").textContent=n===1?"1 trade":n+" trades";
+  const setV=(id,txt,cls)=>{const e=document.getElementById(id);e.textContent=txt;e.className="sv"+(cls?" "+cls:"");};
+  if(!n){setV("st-pay","—");setV("st-win","—");document.getElementById("st-pay-sub").textContent="avg win / avg loss";document.getElementById("st-win-sub").textContent="";return;}
+  const wins=f.filter(c=>c.pnlPct>0), losses=f.filter(c=>c.pnlPct<0);
+  const decisive=wins.length+losses.length;
+  const avgWin=wins.length?wins.reduce((s,c)=>s+c.pnlPct,0)/wins.length:0;
+  const avgLoss=losses.length?Math.abs(losses.reduce((s,c)=>s+c.pnlPct,0)/losses.length):0;
+  // Payoff ratio = avg win % / avg loss %
+  if(losses.length===0){setV("st-pay",wins.length?"∞":"—",wins.length?"up":null);}
+  else if(wins.length===0){setV("st-pay","0.00×","down");}
+  else{const p=avgWin/avgLoss;setV("st-pay",p.toFixed(2)+"×",p>=1?"up":"down");}
+  document.getElementById("st-pay-sub").textContent=(wins.length?"+"+avgWin.toFixed(1)+"%":"—")+" / "+(losses.length?"−"+avgLoss.toFixed(1)+"%":"—");
+  // Win rate over decisive trades (breakevens excluded); shown neutral, since a low win rate is fine with a high payoff
+  const wr=decisive?wins.length/decisive*100:0;
+  setV("st-win",wr.toFixed(0)+"%");
+  document.getElementById("st-win-sub").textContent=wins.length+"W · "+losses.length+"L";
+}
+let posData={};
+function renderPortfolioReturn(period){
+  const label=document.getElementById("st-port-label"),e=document.getElementById("st-port"),ytd=period==="ytd";
+  label.textContent=ytd?"Portfolio · YTD":"Portfolio · since start";
+  const v=ytd?posData.ytd_return_pct:posData.total_return_pct;
+  if(v==null){e.textContent="—";e.className="sv";return;}
+  e.textContent=fmtPct(v);e.className="sv "+(v>=0?"up":"down");
+}
+
+let currentClosed=[],closedExpanded=false;
+function paintClosed(){
+  const root=document.getElementById("closed-list"),btn=document.getElementById("show-all");
+  if(!currentClosed.length){root.innerHTML='<p class="empty">No closed trades in this period.</p>';btn.style.display="none";return;}
+  const sorted=[...currentClosed].sort((a,b)=>b.sellDate.localeCompare(a.sellDate));
+  const shown=closedExpanded?sorted:sorted.slice(0,CAP);
+  root.innerHTML=shown.map(c=>{const up=c.pnlPct>=0;return `<div class="closed-row"><span class="tk">${c.ticker}</span><span class="nm">${c.name}</span><span class="period">${c.buyDate.slice(2)} → ${c.sellDate.slice(2)}</span><span class="rpct ${up?"up":"down"}">${fmtPct(c.pnlPct)}</span></div>`;}).join("");
+  if(sorted.length>CAP){btn.style.display="inline-block";btn.textContent=closedExpanded?"Show fewer ↑":`Show all ${sorted.length} closed trades ↓`;}
+  else{btn.style.display="none";}
+}
+function renderClosed(f){currentClosed=f;closedExpanded=false;paintClosed();}
+
+function renderPositions(d){
+  const list=(d.positions||[]).slice().sort((a,b)=>(b.weight_pct||0)-(a.weight_pct||0));
+  const cash=d.cash_pct;
+  const hasCash = cash!=null && cash>0;
+  const root=document.getElementById("positions");
+  if(!list.length && !hasCash){root.innerHTML='<p class="empty">No open positions.</p>';return;}
+  let html=list.map((p,i)=>{const up=(p.return_pct||0)>=0;return `<div class="pos" style="animation-delay:${i*40}ms"><span class="tk">${p.ticker||""}</span><span class="nm">${p.name||""}</span><span class="weight"><span class="wlabel">${(p.weight_pct||0).toFixed(1)}% of book</span><span class="bar"><i style="width:${Math.min(100,(p.weight_pct||0)).toFixed(1)}%"></i></span></span><span class="ret ${up?"up":"down"}">${fmtPct(p.return_pct||0)}</span></div>`;}).join("");
+  if(hasCash){
+    html+=`<div class="pos cash-row"><span class="tk">Cash</span><span class="nm">Cash &amp; equivalents</span><span class="weight"><span class="wlabel">${cash.toFixed(1)}% of book</span><span class="bar"><i style="width:${Math.min(100,cash).toFixed(1)}%"></i></span></span><span class="cash-ret">—</span></div>`;
+  }
+  root.innerHTML=html;
+}
+let allClosed=[];
+function applyFilter(p){const c=cutoffDate(p);const f=c?allClosed.filter(x=>x.sellDate>=c):allClosed;renderStats(f);renderClosed(f);renderPortfolioReturn(p);}
+(async()=>{
+  const [pos,tx]=await Promise.all([load("./positions.json",SAMPLE_POS),load("./transactions.json",SAMPLE_TX)]);
+  posData=pos;allClosed=computeClosed(tx.transactions||[]);
+  renderPositions(pos);applyFilter("all");
+  document.getElementById("filter-bar").addEventListener("click",e=>{const b=e.target.closest(".filter-btn");if(!b)return;document.querySelectorAll(".filter-btn").forEach(x=>x.classList.remove("active"));b.classList.add("active");applyFilter(b.dataset.period);});
+  document.getElementById("show-all").addEventListener("click",()=>{closedExpanded=!closedExpanded;paintClosed();});
+})();
+</script>
+</body>
+</html>

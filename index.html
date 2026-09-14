@@ -159,7 +159,7 @@
       <a href="#top">About</a>
       <a href="#work">Work</a>
       <a href="#engineering">Engineering</a>
-      <a href="#portfolio">Portfolio</a>
+      <a href="./trading.html">Trading log ↗</a>
     </nav>
   </div>
 </div>
@@ -268,125 +268,13 @@
     </a>
   </section>
 
-  <!-- PORTFOLIO -->
-  <section class="section" id="portfolio">
-    <div class="section-head">
-      <span class="num">03</span>
-      <h2>Portfolio</h2>
-      <span class="count">Returns only · not advice</span>
-    </div>
-
-    <div class="filter-bar" id="filter-bar">
-      <button class="filter-btn active" data-period="all">Since start</button>
-      <button class="filter-btn" data-period="ytd">YTD</button>
-    </div>
-
-    <div class="stats-band">
-      <div class="stat"><div class="sl" id="st-port-label">Portfolio · since start</div><div class="sv" id="st-port">—</div><div class="sh">total, incl. open</div></div>
-      <div class="stat"><div class="sl">Closed trades</div><div class="sv" id="st-closed">—</div><div class="sh" id="st-closed-sub"></div></div>
-      <div class="stat"><div class="sl">Payoff ratio</div><div class="sv" id="st-pay">—</div><div class="sh" id="st-pay-sub">avg win / avg loss</div></div>
-      <div class="stat"><div class="sl">Win rate</div><div class="sv" id="st-win">—</div><div class="sh" id="st-win-sub"></div></div>
-    </div>
-
-    <div class="sub-head">Current positions — % of book · unrealised return</div>
-    <div id="positions"></div>
-
-    <div class="sub-head">Closed trades — realised return</div>
-    <div id="closed-list"></div>
-    <button class="show-all" id="show-all" style="display:none"></button>
-  </section>
-
   <footer class="site">
     Research notes are published work products of Börsgruppen Asset Management / Pareto and carry their own disclosures.
-    Portfolio figures are self-reported and shown as returns only; portfolio returns are reported by the broker, closed-trade
-    returns use FIFO matching. Nothing here is a recommendation or investment advice.
-    <span class="colophon">Built with Claude Code · live holdings via the Montrose MCP · <a href="https://github.com/ludviglindman/ludviglindman.github.io" target="_blank" rel="noopener">source on GitHub</a>.</span>
+    Nothing here is a recommendation or investment advice.
+    <span class="colophon">Built with Claude Code · <a href="./trading.html">trading log</a> · <a href="https://github.com/ludviglindman/ludviglindman.github.io" target="_blank" rel="noopener">source on GitHub</a>.</span>
   </footer>
 
 </div>
-<script>
-const CAP=8;
-const SAMPLE_POS={updated:"2026-08-08",currency:"SEK",ytd_return_pct:113.11,total_return_pct:154.5,cash_pct:62,positions:[
-  {ticker:"EXS",name:"Exsitec Holding",return_pct:3.00,weight_pct:19.5},
-  {ticker:"SPCX",name:"SpaceX",return_pct:3.06,weight_pct:18.5}]};
-const SAMPLE_TX={transactions:[]};
-
-const fmtPct=n=>(n>=0?"+":"")+n.toFixed(2)+"%";
-function cutoffDate(p){const n=new Date();if(p==="all")return null;if(p==="ytd")return new Date(n.getFullYear(),0,1).toISOString().slice(0,10);return null;}
-async function load(f,fb){try{const r=await fetch(f,{cache:"no-store"});if(!r.ok)throw 0;return await r.json();}catch{return fb;}}
-
-function computeClosed(tx){
-  const q={},c=[];const s=[...tx].sort((a,b)=>a.date.localeCompare(b.date)||((((a.side||"").toLowerCase()==="buy")?0:1)-(((b.side||"").toLowerCase()==="buy")?0:1)));
-  for(const t of s){const k=t.ticker;if(!q[k])q[k]=[];
-    if((t.side||"").toLowerCase()==="buy"){q[k].push({date:t.date,shares:t.shares,price:t.price,name:t.name});}
-    else{let r=t.shares;while(r>0&&q[k].length){const l=q[k][0];const m=Math.min(l.shares,r);
-      c.push({ticker:k,name:l.name||t.name,buyDate:l.date,sellDate:t.date,shares:m,buyPrice:l.price,sellPrice:t.price,pnlPct:((t.price-l.price)/l.price)*100});
-      l.shares-=m;r-=m;if(l.shares<=0)q[k].shift();}}}
-  return c;
-}
-function renderStats(f){
-  const n=f.length;
-  document.getElementById("st-closed").textContent=n||"0";
-  document.getElementById("st-closed-sub").textContent=n===1?"1 trade":n+" trades";
-  const setV=(id,txt,cls)=>{const e=document.getElementById(id);e.textContent=txt;e.className="sv"+(cls?" "+cls:"");};
-  if(!n){setV("st-pay","—");setV("st-win","—");document.getElementById("st-pay-sub").textContent="avg win / avg loss";document.getElementById("st-win-sub").textContent="";return;}
-  const wins=f.filter(c=>c.pnlPct>0), losses=f.filter(c=>c.pnlPct<0);
-  const decisive=wins.length+losses.length;
-  const avgWin=wins.length?wins.reduce((s,c)=>s+c.pnlPct,0)/wins.length:0;
-  const avgLoss=losses.length?Math.abs(losses.reduce((s,c)=>s+c.pnlPct,0)/losses.length):0;
-  // Payoff ratio = avg win % / avg loss %
-  if(losses.length===0){setV("st-pay",wins.length?"∞":"—",wins.length?"up":null);}
-  else if(wins.length===0){setV("st-pay","0.00×","down");}
-  else{const p=avgWin/avgLoss;setV("st-pay",p.toFixed(2)+"×",p>=1?"up":"down");}
-  document.getElementById("st-pay-sub").textContent=(wins.length?"+"+avgWin.toFixed(1)+"%":"—")+" / "+(losses.length?"−"+avgLoss.toFixed(1)+"%":"—");
-  // Win rate over decisive trades (breakevens excluded); shown neutral, since a low win rate is fine with a high payoff
-  const wr=decisive?wins.length/decisive*100:0;
-  setV("st-win",wr.toFixed(0)+"%");
-  document.getElementById("st-win-sub").textContent=wins.length+"W · "+losses.length+"L";
-}
-let posData={};
-function renderPortfolioReturn(period){
-  const label=document.getElementById("st-port-label"),e=document.getElementById("st-port"),ytd=period==="ytd";
-  label.textContent=ytd?"Portfolio · YTD":"Portfolio · since start";
-  const v=ytd?posData.ytd_return_pct:posData.total_return_pct;
-  if(v==null){e.textContent="—";e.className="sv";return;}
-  e.textContent=fmtPct(v);e.className="sv "+(v>=0?"up":"down");
-}
-
-let currentClosed=[],closedExpanded=false;
-function paintClosed(){
-  const root=document.getElementById("closed-list"),btn=document.getElementById("show-all");
-  if(!currentClosed.length){root.innerHTML='<p class="empty">No closed trades in this period.</p>';btn.style.display="none";return;}
-  const sorted=[...currentClosed].sort((a,b)=>b.sellDate.localeCompare(a.sellDate));
-  const shown=closedExpanded?sorted:sorted.slice(0,CAP);
-  root.innerHTML=shown.map(c=>{const up=c.pnlPct>=0;return `<div class="closed-row"><span class="tk">${c.ticker}</span><span class="nm">${c.name}</span><span class="period">${c.buyDate.slice(2)} → ${c.sellDate.slice(2)}</span><span class="rpct ${up?"up":"down"}">${fmtPct(c.pnlPct)}</span></div>`;}).join("");
-  if(sorted.length>CAP){btn.style.display="inline-block";btn.textContent=closedExpanded?"Show fewer ↑":`Show all ${sorted.length} closed trades ↓`;}
-  else{btn.style.display="none";}
-}
-function renderClosed(f){currentClosed=f;closedExpanded=false;paintClosed();}
-
-function renderPositions(d){
-  const list=(d.positions||[]).slice().sort((a,b)=>(b.weight_pct||0)-(a.weight_pct||0));
-  const cash=d.cash_pct;
-  const hasCash = cash!=null && cash>0;
-  const root=document.getElementById("positions");
-  if(!list.length && !hasCash){root.innerHTML='<p class="empty">No open positions.</p>';return;}
-  let html=list.map((p,i)=>{const up=(p.return_pct||0)>=0;return `<div class="pos" style="animation-delay:${i*40}ms"><span class="tk">${p.ticker||""}</span><span class="nm">${p.name||""}</span><span class="weight"><span class="wlabel">${(p.weight_pct||0).toFixed(1)}% of book</span><span class="bar"><i style="width:${Math.min(100,(p.weight_pct||0)).toFixed(1)}%"></i></span></span><span class="ret ${up?"up":"down"}">${fmtPct(p.return_pct||0)}</span></div>`;}).join("");
-  if(hasCash){
-    html+=`<div class="pos cash-row"><span class="tk">Cash</span><span class="nm">Cash &amp; equivalents</span><span class="weight"><span class="wlabel">${cash.toFixed(1)}% of book</span><span class="bar"><i style="width:${Math.min(100,cash).toFixed(1)}%"></i></span></span><span class="cash-ret">—</span></div>`;
-  }
-  root.innerHTML=html;
-}
-let allClosed=[];
-function applyFilter(p){const c=cutoffDate(p);const f=c?allClosed.filter(x=>x.sellDate>=c):allClosed;renderStats(f);renderClosed(f);renderPortfolioReturn(p);}
-(async()=>{
-  const [pos,tx]=await Promise.all([load("./positions.json",SAMPLE_POS),load("./transactions.json",SAMPLE_TX)]);
-  posData=pos;allClosed=computeClosed(tx.transactions||[]);
-  renderPositions(pos);applyFilter("all");
-  document.getElementById("filter-bar").addEventListener("click",e=>{const b=e.target.closest(".filter-btn");if(!b)return;document.querySelectorAll(".filter-btn").forEach(x=>x.classList.remove("active"));b.classList.add("active");applyFilter(b.dataset.period);});
-  document.getElementById("show-all").addEventListener("click",()=>{closedExpanded=!closedExpanded;paintClosed();});
-})();
-</script>
 <script>
 (function(){
   const linkFor={};
