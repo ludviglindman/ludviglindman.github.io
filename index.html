@@ -4,16 +4,16 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Ludvig Lindman</title>
-<meta name="description" content="Ludvig Lindman — dual-degree student at Linköping University (mechanical engineering + business) and equity analyst at Börsgruppen Asset Management. Selected research, engineering work, and portfolio." />
+<meta name="description" content="Ludvig Lindman — dual-degree student at Linköping University (mechanical engineering + business) and Head of Corporate Relations at Börsgruppen Asset Management. Selected research and engineering work." />
 <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://ludviglindman.github.io/" />
 <meta property="og:title" content="Ludvig Lindman" />
-<meta property="og:description" content="Equity research, engineering, and portfolio. Mechanical engineering + business at Linköping University; equity analyst at Börsgruppen Asset Management." />
+<meta property="og:description" content="Equity research and engineering. Mechanical engineering + business at Linköping University; Head of Corporate Relations at Börsgruppen Asset Management." />
 <meta property="og:image" content="https://ludviglindman.github.io/og.png" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Ludvig Lindman" />
-<meta name="twitter:description" content="Equity research, engineering, and portfolio." />
+<meta name="twitter:description" content="Equity research and engineering." />
 <meta name="twitter:image" content="https://ludviglindman.github.io/og.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -78,7 +78,8 @@
   .work-card:hover .wc-link{color:var(--ink);}
 
   /* Feature card (thesis) */
-  .feature{display:block;margin-top:22px;border:1px solid var(--hairline-strong);border-left:3px solid var(--ink);background:var(--paper);padding:28px 28px;text-decoration:none;color:var(--ink);transition:background .15s;}
+  .feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px;align-items:stretch;}
+  .feature{display:flex;flex-direction:column;height:100%;border:1px solid var(--hairline-strong);border-left:3px solid var(--ink);background:var(--paper);padding:28px 28px;text-decoration:none;color:var(--ink);transition:background .15s;}
   .feature:hover{background:#F2F0EA;}
   .feature .ftag{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);}
   .feature h3{font-family:"IBM Plex Serif",serif;font-weight:600;font-size:22px;line-height:1.18;letter-spacing:-.01em;margin:10px 0 0;max-width:32ch;}
@@ -86,7 +87,7 @@
   .feature .fsum{margin:14px 0 0;font-size:14.5px;color:#33363B;max-width:70ch;}
   .feature .fmeta{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:16px;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-soft);}
   .feature .fmeta b{color:var(--ink);font-weight:500;}
-  .feature .flink{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink-soft);margin-top:18px;}
+  .feature .flink{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink-soft);margin-top:auto;padding-top:18px;}
   .feature:hover .flink{color:var(--ink);}
 
   /* Portfolio */
@@ -140,6 +141,7 @@
     header.hero{grid-template-columns:1fr;gap:0;}
     .hero-photo{order:-1;width:108px;margin-bottom:22px;}
     .work-grid{grid-template-columns:1fr;}
+    .feature-grid{grid-template-columns:1fr;gap:16px;}
     .stats-band{grid-template-columns:repeat(2,1fr);}
     .filter-bar{width:100%;} .filter-btn{flex:1;}
     .pos{grid-template-columns:1fr auto;grid-template-areas:"tk ret" "nm ret" "wt wt";row-gap:6px;}
@@ -156,10 +158,8 @@
   <div class="topbar-in">
     <a class="tb-name" href="#top">Ludvig Lindman</a>
     <nav class="tb-nav">
-      <a href="#top">About</a>
       <a href="#work">Work</a>
       <a href="#engineering">Engineering</a>
-      <a href="./trading.html">Trading log ↗</a>
     </nav>
   </div>
 </div>
@@ -172,9 +172,10 @@
     <h1 class="name">Ludvig Lindman</h1>
     <p class="bio">
       Dual-degree student at Linköping University (mechanical engineering + business &amp; economics)
-      and equity analyst at Börsgruppen Asset Management, with six summers at Alfa Laval — from the
-      assembly line to production planning. I'm interested in where returns on capital come from,
-      and what makes a business worth owning for the long run.
+      and Head of Corporate Relations at Börsgruppen Asset Management, with seven consecutive years at
+      Alfa Laval: full-time 2021–2023 and every summer since, most recently in production planning.
+      I'm interested in where returns on capital come from, and what makes a business worth owning for
+      the long run.
     </p>
     <div class="links">
       <a href="https://www.linkedin.com/in/ludviglindman" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -194,8 +195,9 @@
       <span class="count">Equity research</span>
     </div>
     <p class="section-note">
-      Published research notes written at Börsgruppen Asset Management and for the Pareto
-      Equity Research Competition. Analytical exercises, not investment advice.
+      Published research notes. Qualisys, Securitas and Arla Plast were written at Börsgruppen Asset
+      Management; Elekta was written for the Pareto Equity Research Competition. Analytical exercises,
+      not investment advice.
     </p>
     <div class="work-grid">
       <a class="work-card" href="./decks/qualisys.pdf" target="_blank" rel="noopener">
@@ -246,8 +248,9 @@
     <div class="section-head">
       <span class="num">02</span>
       <h2>Engineering</h2>
-      <span class="count">Bachelor's thesis</span>
+      <span class="count">Thesis · personal project</span>
     </div>
+    <div class="feature-grid">
     <a class="feature" href="./thesis.pdf" target="_blank" rel="noopener">
       <div class="ftag">Linköping University × Broddson AB · Spring 2026 · TMMT31</div>
       <h3>Development of a Data Logging System with MLLM-Based Event Labeling</h3>
@@ -266,12 +269,24 @@
       </div>
       <div class="flink">Read thesis (PDF) →</div>
     </a>
+    <a class="feature" href="./trading.html">
+      <div class="ftag">Personal project · Web &amp; data</div>
+      <h3>Portfolio analytics site</h3>
+      <p class="fsum">
+        Integrates with my brokerage account through an MCP connector to pull current holdings, and
+        computes returns, payoff ratio and win rate from my transaction history.
+      </p>
+      <div class="fmeta">
+        <span>Stack&nbsp;<b>Claude Code · Git · GitHub Pages</b></span>
+      </div>
+      <div class="flink">View the site →</div>
+    </a>
+    </div>
   </section>
 
   <footer class="site">
     Research notes are published work products of Börsgruppen Asset Management / Pareto and carry their own disclosures.
     Nothing here is a recommendation or investment advice.
-    <span class="colophon">Built with Claude Code · <a href="./trading.html">trading log</a> · <a href="https://github.com/ludviglindman/ludviglindman.github.io" target="_blank" rel="noopener">source on GitHub</a>.</span>
   </footer>
 
 </div>
@@ -282,8 +297,7 @@
   const pairs=[
     [document.querySelector('header.hero'), linkFor['top']],
     [document.getElementById('work'), linkFor['work']],
-    [document.getElementById('engineering'), linkFor['engineering']],
-    [document.getElementById('portfolio'), linkFor['portfolio']]
+    [document.getElementById('engineering'), linkFor['engineering']]
   ].filter(p=>p[0]&&p[1]);
   const all=pairs.map(p=>p[1]);
   const obs=new IntersectionObserver(es=>{
