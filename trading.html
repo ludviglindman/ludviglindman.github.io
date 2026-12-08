@@ -177,7 +177,7 @@
   <section class="section" id="portfolio">
     <div class="section-head">
       <span class="num">—</span>
-      <h2>Current book</h2>
+      <h2>Track record</h2>
       <span class="count">Returns only · not advice</span>
     </div>
 
@@ -197,9 +197,6 @@
       First trade 9 Oct 2024 · same period (approx.): NASDAQ ≈ +44% · OMXS30 ≈ +27% · leverage ≤10% of book · self-reported, returns only
     </p>
 
-    <div class="sub-head">Current positions — % of book · unrealised return</div>
-    <div id="positions"></div>
-
     <div class="sub-head">Closed trades — realised return</div>
     <div id="closed-list"></div>
     <button class="show-all" id="show-all" style="display:none"></button>
@@ -207,9 +204,8 @@
 
   <footer class="site">
     Self-reported and shown as returns only; portfolio returns are broker-reported, closed-trade returns use
-    FIFO matching. This log is a short-horizon systematic process, distinct from my fundamental research.
+    FIFO matching. This log is a short-horizon, discretionary process, distinct from my fundamental research.
     Nothing here is a recommendation or investment advice.
-    <span class="colophon">Built with Claude Code · live holdings via the Montrose MCP · <a href="https://github.com/ludviglindman/ludviglindman.github.io" target="_blank" rel="noopener">source on GitHub</a>.</span>
   </footer>
 
 </div>
@@ -274,24 +270,12 @@ function paintClosed(){
 }
 function renderClosed(f){currentClosed=f;closedExpanded=false;paintClosed();}
 
-function renderPositions(d){
-  const list=(d.positions||[]).slice().sort((a,b)=>(b.weight_pct||0)-(a.weight_pct||0));
-  const cash=d.cash_pct;
-  const hasCash = cash!=null && cash>0;
-  const root=document.getElementById("positions");
-  if(!list.length && !hasCash){root.innerHTML='<p class="empty">No open positions.</p>';return;}
-  let html=list.map((p,i)=>{const up=(p.return_pct||0)>=0;return `<div class="pos" style="animation-delay:${i*40}ms"><span class="tk">${p.ticker||""}</span><span class="nm">${p.name||""}</span><span class="weight"><span class="wlabel">${(p.weight_pct||0).toFixed(1)}% of book</span><span class="bar"><i style="width:${Math.min(100,(p.weight_pct||0)).toFixed(1)}%"></i></span></span><span class="ret ${up?"up":"down"}">${fmtPct(p.return_pct||0)}</span></div>`;}).join("");
-  if(hasCash){
-    html+=`<div class="pos cash-row"><span class="tk">Cash</span><span class="nm">Cash &amp; equivalents</span><span class="weight"><span class="wlabel">${cash.toFixed(1)}% of book</span><span class="bar"><i style="width:${Math.min(100,cash).toFixed(1)}%"></i></span></span><span class="cash-ret">—</span></div>`;
-  }
-  root.innerHTML=html;
-}
 let allClosed=[];
 function applyFilter(p){const c=cutoffDate(p);const f=c?allClosed.filter(x=>x.sellDate>=c):allClosed;renderStats(f);renderClosed(f);renderPortfolioReturn(p);}
 (async()=>{
   const [pos,tx]=await Promise.all([load("./positions.json",SAMPLE_POS),load("./transactions.json",SAMPLE_TX)]);
   posData=pos;allClosed=computeClosed(tx.transactions||[]);
-  renderPositions(pos);applyFilter("all");
+  applyFilter("all");
   document.getElementById("filter-bar").addEventListener("click",e=>{const b=e.target.closest(".filter-btn");if(!b)return;document.querySelectorAll(".filter-btn").forEach(x=>x.classList.remove("active"));b.classList.add("active");applyFilter(b.dataset.period);});
   document.getElementById("show-all").addEventListener("click",()=>{closedExpanded=!closedExpanded;paintClosed();});
 })();
